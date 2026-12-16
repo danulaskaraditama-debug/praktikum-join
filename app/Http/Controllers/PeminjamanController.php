@@ -41,7 +41,7 @@ class PeminjamanController extends Controller
         return view('join.jumlah', compact('data'));
     }
 
-    /* ================= API JSON (Pertemuan 10) ================= */
+    /* ================= API JSON (Tugas Pengganti Pertemuan 11) ================= */
 
     public function apiInner()      // inner join -> json
     {
