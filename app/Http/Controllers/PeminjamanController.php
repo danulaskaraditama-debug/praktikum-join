@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Anggota;
 use App\Models\Peminjaman;
+use App\Models\Buku;
 
 class PeminjamanController extends Controller
 {
@@ -38,5 +39,41 @@ class PeminjamanController extends Controller
     {
         $data = Anggota::withCount('peminjaman')->get();
         return view('join.jumlah', compact('data'));
+    }
+
+    /* ================= API JSON (Pertemuan 10) ================= */
+
+    public function apiInner()      // inner join -> json
+    {
+        $data = Peminjaman::join('anggota', 'anggota.id', '=', 'peminjaman.anggota_id')
+            ->join('buku', 'buku.id', '=', 'peminjaman.buku_id')
+            ->select('anggota.nama', 'buku.judul', 'peminjaman.tanggal_pinjam')->get();
+        return response()->json($data);
+    }
+
+    public function apiLeft()       // left join -> json
+    {
+        $data = Anggota::leftJoin('peminjaman', 'anggota.id', '=', 'peminjaman.anggota_id')
+            ->select('anggota.nama', 'peminjaman.tanggal_pinjam')->get();
+        return response()->json($data);
+    }
+
+    public function apiRight()      // right join -> json
+    {
+        $data = Peminjaman::rightJoin('buku', 'buku.id', '=', 'peminjaman.buku_id')
+            ->select('buku.judul', 'peminjaman.tanggal_pinjam')->get();
+        return response()->json($data);
+    }
+
+    public function apiAktif()      // anggota yang pernah meminjam -> json
+    {
+        $data = Anggota::has('peminjaman')->get();
+        return response()->json($data);
+    }
+
+    public function apiJumlah()     // jumlah peminjaman tiap anggota -> json
+    {
+        $data = Anggota::withCount('peminjaman')->get();
+        return response()->json($data);
     }
 }

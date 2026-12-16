@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
         Anggota::create(['nama' => 'Citra']);
         Buku::create(['judul' => 'Pemrograman Web']);
         Buku::create(['judul' => 'Basis Data']);
+        Buku::create(['judul' => 'Jaringan Komputer']);
         Peminjaman::create(['anggota_id' => 1, 'buku_id' => 1, 'tanggal_pinjam' => '2026-12-01']);
         Peminjaman::create(['anggota_id' => 1, 'buku_id' => 2, 'tanggal_pinjam' => '2026-12-02']);
         Peminjaman::create(['anggota_id' => 2, 'buku_id' => 2, 'tanggal_pinjam' => '2026-12-03']);
